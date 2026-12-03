@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="SmartScan AI — scan, convert and organize documents in your browser." />
+  <title>SmartScan AI — Smart Document Workspace</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SmartScan AI home">
+        <span class="brand-mark">S</span><span>SmartScan <b>AI</b></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="image-text"><span>▤</span> Image to Text</button>
+      <button class="nav-item" data-view="image-excel"><span>▦</span> Image to Excel</button>
+      <button class="nav-item" data-view="pdf-tools"><span>▧</span> PDF Tools</button>
+      <button class="nav-item" data-view="image-pdf"><span>▣</span> Image to PDF</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Recent activity</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><div><b>Privacy-first</b><small>Files are processed in your browser.</small></div></div>
+        <div class="version">SMARTSCAN AI · MVP 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="local-pill"><i></i> Local processing</span><div class="avatar">S</div></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="spark">✦</span> YOUR SMART DOCUMENT WORKSPACE</div>
+            <h1>Make your documents<br/><em>work smarter.</em></h1>
+            <p>Extract text, convert files and organize documents — all in one simple workspace.</p>
+            <button class="primary-btn" data-go="image-text">Start scanning <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="doc-card"><div class="doc-head"><span></span><span></span><span></span></div><div class="doc-lines"><i></i><i></i><i></i><i></i></div><div class="scan-line"></div><div class="doc-check">✓</div></div>
+            <div class="float-tag tag-ocr">✦ OCR ready</div><div class="float-tag tag-pdf">PDF · XLSX</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><h2>What would you like to do?</h2><p>Choose a tool to get started.</p></div><span class="section-note">4 TOOLS AVAILABLE</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="image-text"><span class="tool-icon purple">▤</span><span class="tool-title">Image to Text</span><span class="tool-desc">Extract editable text from JPG and PNG images using OCR.</span><span class="tool-link">Open tool <b>↗</b></span></button>
+          <button class="tool-card" data-go="image-excel"><span class="tool-icon green">▦</span><span class="tool-title">Image to Excel</span><span class="tool-desc">Turn recognized image text into an editable spreadsheet.</span><span class="tool-link">Open tool <b>↗</b></span></button>
+          <button class="tool-card" data-go="pdf-tools"><span class="tool-icon orange">▧</span><span class="tool-title">PDF Tools</span><span class="tool-desc">Merge PDFs, extract text, or split selected pages.</span><span class="tool-link">Open tool <b>↗</b></span></button>
+          <button class="tool-card" data-go="image-pdf"><span class="tool-icon blue">▣</span><span class="tool-title">Image to PDF</span><span class="tool-desc">Combine JPG and PNG images into a downloadable PDF.</span><span class="tool-link">Open tool <b>↗</b></span></button>
+        </div>
+
+        <div class="bottom-strip"><div class="strip-icon">⌑</div><div><b>Your files stay yours.</b><p>Core file processing happens locally in your browser. Files are not uploaded to a SmartScan server.</p></div><span class="secure-label">PRIVATE BY DESIGN</span></div>
+      </section>
+
+      <section class="view" id="view-image-text">
+        <div class="page-intro"><div class="eyebrow">OCR WORKSPACE</div><h1>Image to <em>Text</em></h1><p>Extract editable text from an image. Choose the language, upload a file and run OCR.</p></div>
+        <div class="workspace-card">
+          <div class="card-head"><div><h2>Upload image</h2><p>Supports JPG, PNG and WEBP</p></div><span class="step-tag">01 / UPLOAD</span></div>
+          <label class="dropzone" id="ocrDrop"><input type="file" id="ocrFile" accept="image/*" /><span class="upload-symbol">↑</span><b>Drop an image here or <u>browse files</u></b><small>Maximum recommended size: 10 MB</small></label>
+          <div class="file-preview" id="ocrPreview"></div>
+          <div class="controls-row"><label class="field-label">OCR language<select id="ocrLang"><option value="eng">English</option><option value="ben">Bengali</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option><option value="hin">Hindi</option></select></label><button class="primary-btn" id="runOcr" disabled>Extract text <span>→</span></button></div>
+          <div class="progress-wrap" id="ocrProgress"><div class="progress-top"><span id="ocrStatus">Preparing OCR…</span><b id="ocrPercent">0%</b></div><div class="progress-track"><i id="ocrBar"></i></div></div>
+          <div class="result-wrap" id="ocrResult"><div class="result-head"><div><h3>Extracted text</h3><span id="ocrConfidence"></span></div><div class="result-actions"><button class="secondary-btn" id="copyText">Copy text</button><button class="secondary-btn" id="downloadTxt">Download .txt</button></div></div><textarea id="ocrOutput" placeholder="Your extracted text will appear here. You can edit it before downloading."></textarea></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-image-excel">
+        <div class="page-intro"><div class="eyebrow">SPREADSHEET WORKSPACE</div><h1>Image to <em>Excel</em></h1><p>Recognize text in an image and export the detected lines to an editable Excel workbook.</p></div>
+        <div class="workspace-card">
+          <div class="card-head"><div><h2>Upload table image</h2><p>For best results, use a clear, straight image of a table.</p></div><span class="step-tag">01 / UPLOAD</span></div>
+          <label class="dropzone" id="excelDrop"><input type="file" id="excelFile" accept="image/*" /><span class="upload-symbol">↑</span><b>Drop an image here or <u>browse files</u></b><small>JPG, PNG or WEBP</small></label>
+          <div class="file-preview" id="excelPreview"></div>
+          <div class="controls-row"><label class="field-label">OCR language<select id="excelLang"><option value="eng">English</option><option value="ben">Bengali</option><option value="spa">Spanish</option><option value="fra">French</option></select></label><button class="primary-btn" id="runExcel" disabled>Recognize table <span>→</span></button></div>
+          <div class="progress-wrap" id="excelProgress"><div class="progress-top"><span id="excelStatus">Preparing OCR…</span><b id="excelPercent">0%</b></div><div class="progress-track"><i id="excelBar"></i></div></div>
+          <div class="result-wrap" id="excelResult"><div class="result-head"><div><h3>Spreadsheet preview</h3><span>Detected text is placed into rows. Review before export.</span></div><button class="primary-btn small-btn" id="downloadXlsx">Download Excel</button></div><div class="table-scroll"><table id="excelTable"><tbody></tbody></table></div><p class="hint">Note: This MVP arranges OCR lines into spreadsheet rows. It does not yet detect complex table columns perfectly.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-pdf-tools">
+        <div class="page-intro"><div class="eyebrow">PDF WORKSPACE</div><h1>PDF <em>Tools</em></h1><p>Merge PDF files, extract text or split pages into a new document.</p></div>
+        <div class="pdf-grid">
+          <div class="workspace-card">
+            <div class="card-head"><div><h2>Merge PDFs</h2><p>Combine multiple PDF files in selected order.</p></div><span class="step-tag">TOOL 01</span></div>
+            <label class="dropzone compact"><input type="file" id="mergeFiles" accept="application/pdf,.pdf" multiple/><span class="upload-symbol">＋</span><b>Select two or more PDF files</b><small>Files are merged in selection order.</small></label>
+            <div class="selected-list" id="mergeList"></div>
+            <button class="primary-btn full-btn" id="mergeBtn" disabled>Merge and download →</button>
+          </div>
+          <div class="workspace-card">
+            <div class="card-head"><div><h2>Extract PDF text</h2><p>Read selectable text from a PDF file.</p></div><span class="step-tag">TOOL 02</span></div>
+            <label class="dropzone compact"><input type="file" id="textPdfFile" accept="application/pdf,.pdf"/><span class="upload-symbol">↑</span><b>Select a PDF file</b><small>Scanned PDFs need OCR (coming later).</small></label>
+            <div class="selected-list" id="textPdfName"></div>
+            <button class="primary-btn full-btn" id="extractPdfBtn" disabled>Extract text →</button>
+            <textarea class="pdf-text-output" id="pdfTextOutput" placeholder="Extracted PDF text will appear here…" ></textarea>
+            <button class="secondary-btn" id="downloadPdfText" disabled>Download text</button>
+          </div>
+          <div class="workspace-card">
+            <div class="card-head"><div><h2>Split PDF</h2><p>Export a page range into a separate PDF.</p></div><span class="step-tag">TOOL 03</span></div>
+            <label class="dropzone compact"><input type="file" id="splitFile" accept="application/pdf,.pdf"/><span class="upload-symbol">↑</span><b>Select a PDF file</b><small>Example page range: 1-3</small></label>
+            <div class="selected-list" id="splitName"></div>
+            <label class="field-label">Pages to extract<input id="pageRange" type="text" placeholder="e.g. 1-3,5" /></label>
+            <button class="primary-btn full-btn" id="splitBtn" disabled>Split and download →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-image-pdf">
+        <div class="page-intro"><div class="eyebrow">CONVERSION WORKSPACE</div><h1>Image to <em>PDF</em></h1><p>Combine one or more images into a single PDF document.</p></div>
+        <div class="workspace-card">
+          <div class="card-head"><div><h2>Select images</h2><p>Images are placed in the order you select them.</p></div><span class="step-tag">01 / UPLOAD</span></div>
+          <label class="dropzone" id="imgPdfDrop"><input type="file" id="imgPdfFiles" accept="image/jpeg,image/png" multiple/><span class="upload-symbol">↑</span><b>Drop images here or <u>browse files</u></b><small>JPG and PNG supported</small></label>
+          <div class="image-thumbs" id="imageThumbs"></div>
+          <div class="controls-row"><label class="field-label">Page size<select id="pdfPageSize"><option value="fit">Fit to image</option><option value="a4">A4</option><option value="letter">US Letter</option></select></label><button class="primary-btn" id="makePdf" disabled>Create PDF <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-intro"><div class="eyebrow">YOUR WORKSPACE</div><h1>Recent <em>activity</em></h1><p>Files processed in this browser session are listed here.</p></div>
+        <div class="workspace-card"><div class="card-head"><div><h2>Recent activity</h2><p>Activity is stored locally on this device for this session.</p></div><button class="secondary-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="empty-state">No activity yet. Try one of the tools to get started.</div></div></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 SmartScan AI</span><span>Built for simpler document workflows</span><span>Privacy-first · Local processing</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
